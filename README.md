@@ -1,5 +1,24 @@
 # SilverKey
 
+![SilverKey](docs/hero.png)
+
+**The full production codebase of SilverKey, a transaction OS for home sales and the pre-seed startup I founded. I ran
+a team of 9 on this repo, and it's now open source (MIT) so anyone can port it for their own product.**
+
+What's worth taking even if you don't care about real estate:
+
+- **One monorepo, three apps:** React web and React Native (Expo) share business logic and UI through `Client/packages/`, with
+  thin app shells ([architecture](documentation/architecture/thin-app-architecture.md)).
+- **Contract-first API:** a Flask server and both clients get their types generated from one OpenAPI spec, with a drift check
+  in CI (`make openapi-verify`).
+- **A team rulebook that humans and AI agents both follow:** 31 shared rules in [`.cursor/rules/shared/`](.cursor/rules/shared/),
+  19 Claude Code subagents in [`.claude/agents/`](.claude/agents/) (architecture auditor, dead-code sweeper, secrets scanner,
+  test-gap analyzer, ...) and 8 skills, so a new engineer and a coding agent get the same onboarding.
+- **One-command setup:** `make setup`, then `make dev`.
+
+To port it: rename the domain packages under `Client/packages/` and `Server/app/`, keep the OpenAPI pipeline, Makefile and
+rules, and rewrite `silverkey-context.mdc` for your product.
+
 Monorepo for the SilverKey product: **React** (web + **React Native**) in [`Client/`](Client/), **Flask** API in [`Server/`](Server/), contract in [`openapi/`](openapi/), and long-form docs in [`documentation/`](documentation/).
 
 [![Lint](https://github.com/SilverKeyDev/prod/actions/workflows/lint.yml/badge.svg)](https://github.com/SilverKeyDev/prod/actions/workflows/lint.yml)
